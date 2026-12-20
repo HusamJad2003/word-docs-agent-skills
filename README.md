@@ -28,3 +28,5 @@ cd word-docs-agent-skills
 - [`data/research_catalogs/word-docs-agent-skills_youtube_catalog.csv`](data/research_catalogs/word-docs-agent-skills_youtube_catalog.csv) (`138` videos)
 
 MIT License © 2026 **Husam Jad** · `husam.jad@outlook.com`
+
+> **Guide PDF (EN + AR RTL):** [`docs/word-docs-agent-skills_Guide.pdf`](docs/word-docs-agent-skills_Guide.pdf)
