@@ -1,0 +1,8 @@
+*.mp4
+*.zip
+~$*
+.env
+*.key
+*.pem
+client_secret*.json
+__pycache__/
