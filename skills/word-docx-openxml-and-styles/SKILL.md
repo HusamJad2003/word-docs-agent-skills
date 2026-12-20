@@ -1,15 +1,22 @@
 ---
 name: word-docx-openxml-and-styles
-description: Word Styles (Heading 1-3), Section Breaks, Mail Merge, Arabic RTL bidi XML & python-openxml/python-docx.
+description: Word Styles, Section Breaks, Mail Merge, Arabic RTL bidi XML, and python-docx reports.
 ---
 
-# word-docx-openxml-and-styles *(v1.0.0 — Experimental)*
+# word-docx-openxml-and-styles *(v1.1.0 — Experimental)*
 
-Word Styles (Heading 1-3), Section Breaks, Mail Merge, Arabic RTL bidi XML & python-openxml/python-docx.
+Production **ECMA-376 / ISO 29500 `.docx`** engineering: semantic Styles, mixed-orientation Section Breaks, Mail Merge switches, native Arabic RTL XML, and `python-docx` automation.
 
-## Core Dual-Platform Rules (Microsoft ↔ Google)
-ECMA-376 / ISO 29500 (OOXML) governs `.docx`. Always use Heading Styles (never manual bolding), Section Breaks for Portrait/Landscape, `python-docx` for automated Word reports, and `DocumentApp`/Docs API for Google Docs. Arabic RTL: `bidi` XML + `Segoe UI`/`Arial`.
+## When to Use
+- Multi-page reports, SOPs, tenders, bilingual contracts, Mail Merge letters, or automated Python `.docx` generators.
 
-## Official References & Siblings
-- [playbook-and-videos.md](./references/playbook-and-videos.md)
-- Ecosystem Index: [`../../docs/guides/OFFICE_ECOSYSTEM_INDEX.md`](../../docs/guides/OFFICE_ECOSYSTEM_INDEX.md)
+## Hard Engineering & Multilingual Guards
+- **ALWAYS** style with `Heading 1–3` / `Normal` / `keep_with_next`, insert **`Section Break (Next Page)`** before switching Portrait↔Landscape (unlink `Link to Previous`!), and repeat table headers (`w:tblHeader`).
+- **ALWAYS** emit `<w:bidi/>` + `<w:rtl/>` + populated `ascii`/`hAnsi`/`cs`/`eastAsia` fonts (`Segoe UI`/`Arial`) for Arabic — **NEVER** reverse strings (`[::-1]`).
+- **ALWAYS** format Word Mail Merge IDs/dates/currencies with `\#` / `\@` switches and lock Excel source IDs as Text (`@`).
+- **NEVER** fake headings with bold + size, press `Enter` repeatedly for page breaks, or cage tables in heavy black `All Borders`.
+- **Verify:** Update Fields (`Ctrl+A`, `F9`), export PDF, and inspect every page for TOC, headers, borders, and Arabic ligatures.
+
+## References & Template
+- [playbook-and-videos.md](./references/playbook-and-videos.md) — OOXML snippets, Mail Merge switches, RTL/BiDi checklist & troubleshooting.
+- Starter: [`word_rtl_report.py`](../../templates/word_rtl_report.py)
