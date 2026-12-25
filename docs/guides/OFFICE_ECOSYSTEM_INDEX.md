@@ -7,7 +7,7 @@ Every Microsoft / Google app pair lives in its **own standalone GitHub repositor
 | 1 | `excel-agent-skills` | **Excel + Google Sheets (`Code.gs`)** | Verified (`v1.6.0`, 28 skills) | https://github.com/HusamJad2003/excel-agent-skills |
 | 2 | `powerpoint-agent-skills` | **PowerPoint + Google Slides** | Verified (27 skills) | https://github.com/HusamJad2003/powerpoint-agent-skills |
 | 3 | `access-agent-skills` | **Access + SharePoint** | Verified (`v1.0.0`, 12 skills) | https://github.com/HusamJad2003/access-agent-skills |
-| 4 | `word-docs-agent-skills` | **Word + Google Docs** | `v1.0.0` Experimental | https://github.com/HusamJad2003/word-docs-agent-skills |
+| 4 | `word-docs-agent-skills` | **Word + Google Docs** | Verified (`v2.1.0`, 6 skills) | https://github.com/HusamJad2003/word-docs-agent-skills |
 | 5 | `outlook-gmail-agent-skills` | **Outlook + Gmail / Calendar** | `v1.0.0` Experimental | https://github.com/HusamJad2003/outlook-gmail-agent-skills |
 | 6 | `teams-meet-chat-agent-skills` | **Teams + Google Meet / Chat** | `v1.0.0` Experimental | https://github.com/HusamJad2003/teams-meet-chat-agent-skills |
 | 7 | `onenote-keep-agent-skills` | **OneNote + Keep / NotebookLM** | `v1.0.0` Experimental | https://github.com/HusamJad2003/onenote-keep-agent-skills |

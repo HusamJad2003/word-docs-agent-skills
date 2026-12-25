@@ -1,0 +1,39 @@
+NOTICE — Third-Party Attributions & Licenses
+=============================================
+
+This repository's original skills, documentation, starter templates, and
+Arabic/RTL OOXML validation module (`scripts/docx_toolkit/helpers/docx_rtl.py`,
+`scripts/docx_toolkit/helpers/xml_compat.py`, `unpack.py`, `pack.py`) are
+licensed under the MIT License (see `LICENSE`).
+
+The following components inside `scripts/docx_toolkit/` incorporate or adapt
+third-party works under their respective licenses:
+
+1. Anthropic Office OOXML Toolkit (Apache License 2.0)
+   - Components adapted for standalone cross-platform Word validation,
+     safe ZIP extraction/packing, XSD checking, and tracked-changes redlining
+     verification:
+     * `scripts/docx_toolkit/validate.py`
+     * `scripts/docx_toolkit/helpers/__init__.py`
+     * `scripts/docx_toolkit/validators/base.py`
+     * `scripts/docx_toolkit/validators/docx.py`
+     * `scripts/docx_toolkit/validators/redlining.py`
+   - Modifications made:
+     * Added Python 3.14+ portable XML security wrapper (`helpers/xml_compat.py`)
+       with XXE/DTD/ENTITY blocking fallback when `defusedxml` is not installed.
+     * Added Arabic/RTL OOXML validation (`helpers/docx_rtl.py`) wired into
+       `DOCXSchemaValidator` and exposed `--strict-rtl`.
+     * Added `repair_paraId()` alongside `repair_durableId()` and Windows
+       PowerShell / cross-platform path support.
+     * Removed non-Word validator modules (`pptx`).
+   - License: Apache License, Version 2.0
+     https://www.apache.org/licenses/LICENSE-2.0
+
+2. ECMA-376 / ISO/IEC 29500-4:2016 & Microsoft Office OOXML XSD Schemas
+   - Located under `scripts/docx_toolkit/schemas/`:
+     * `ecma/fouth-edition/` (OPC Content Types, Core Properties, Relationships, DigSig)
+     * `ISO-IEC29500-4_2016/` (WordprocessingML, DrawingML, VML, Math, Shared Types)
+     * `mce/mc.xsd` (Markup Compatibility and Extensibility)
+     * `microsoft/wml-*.xsd` (Microsoft WordprocessingML extension schemas)
+   - Used solely for local offline XSD schema validation of `.docx`/`.dotx` packages.
+   - Standard reference: ISO/IEC 29500-4:2016 / ECMA-376.

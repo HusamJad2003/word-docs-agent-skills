@@ -1,22 +1,24 @@
 ---
 name: google-docs-api-and-apps-script
-description: Google Docs DocumentApp, Docs API batchUpdate, template merges, Gemini, and PDF export.
+description: Google Docs DocumentApp, Docs API batchUpdate, safe template merges, /copy URLs, and PDF export.
 ---
 
-# google-docs-api-and-apps-script *(v1.1.0 — Experimental)*
+# google-docs-api-and-apps-script *(v2.0.0)*
 
-Automate **Google Docs** via **Apps Script `DocumentApp`**, **Docs API `batchUpdate`**, safe template cloning, **Gemini Workspace drafting**, and **Drive PDF export**.
+Automate **Google Docs** via **Apps Script `DocumentApp`**, **Docs API v1 `batchUpdate`**, safe template cloning, **Sheets/Forms linking**, and **Drive PDF export**.
 
 ## When to Use
-- Collaborative docs, Sheet-to-Doc invoice/certificate batch merges, Docs API structural edits, or Word→Docs migrations.
+- Collaborative docs, Sheet-to-Doc batch PDFs, Docs API edits, web embeds, or Word↔Docs round-trips.
+- Gemini, Pageless, Smart Chips, Voice Typing, and protection → `word-docs-ai-copilot-and-gemini-workflows`.
 
-## Hard Engineering & Multilingual Guards
-- **ALWAYS** clone the master template (`makeCopy`) before replacing `{{TOKEN}}` placeholders, escape regex metacharacters in `replaceText`, and guard batch loops with `LockService` + idempotent `PDF_URL` checks.
-- **ALWAYS** read Template/Folder IDs from `ScriptProperties` (zero hardcoded secrets/IDs), stop before the **6-minute Apps Script limit** (chunked trigger), and call `doc.saveAndClose()` **before** `getAs(MimeType.PDF)`.
-- **ALWAYS** respect Google Docs limits (1.02M chars text max, 50 MB convert cap) and set RTL paragraph direction explicitly without string reversal.
-- **NEVER** mutate the master template directly or expect `DocumentApp` to reproduce Word `Track Changes` fidelity.
-- **Verify:** Run a 1-row dry run, confirm `{{` remnants = `0`, inspect exported PDF formatting & Arabic shaping.
+## Hard Engineering & RTL Guards
+- **ALWAYS** clone master (`makeCopy`) before `{{TOKEN}}` replacement, escape regex metacharacters in `replaceText`, and guard batches with `LockService` + idempotent `PDF_URL`.
+- **ALWAYS** read Template/Folder IDs from `ScriptProperties` (zero secrets), stop before the **6-min cap** (`elapsed > 240s`), and call **`doc.saveAndClose()`** before `getAs(MimeType.PDF)`.
+- **ALWAYS** apply Docs API `batchUpdate` index edits from **highest `startIndex` to lowest** (UTF-16 code units!), or use `replaceAllText`.
+- **ALWAYS** use `sheet.getLastRow()` dynamically, set RTL with `setRightToLeft(true)` + `RIGHT`, and obey limits (**1.02M chars**, **50 MB** import).
+- **Patterns:** `/copy` URL for mandatory copies; `Link to spreadsheet`; `Publish to the web` iframe; UK locale switches ruler to `cm`.
+- **Verify:** 1-row dry run, zero `{{` remnants, inspect PDF & Arabic shaping.
 
-## References & Template
-- [playbook-and-videos.md](./references/playbook-and-videos.md) — Docs API vs `DocumentApp`, quotas, Word↔Docs parity & troubleshooting.
-- Starter: [`google_docs_template.gs`](../../templates/google_docs_template.gs)
+## Reference & Starter
+- [playbook-and-videos.md](./references/playbook-and-videos.md)
+- [`google_docs_template.gs`](../../templates/google_docs_template.gs)

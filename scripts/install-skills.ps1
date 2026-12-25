@@ -11,8 +11,8 @@ $RepoRoot = Split-Path -Parent $PSScriptRoot
 $SkillsSrc = Join-Path $RepoRoot "skills"
 $PdfSrc = Join-Path $RepoRoot "docs\word-docs-agent-skills_Guide.pdf"
 
-$dirs = Get-ChildItem -Path $SkillsSrc -Directory | Sort-Object Name
 $orchName = "word-docs-orchestrator"
+$dirs = Get-ChildItem -Path $SkillsSrc -Directory | Sort-Object @{Expression={ $_.Name -ne $orchName }}, Name
 $installed = 0; $skipped = 0; $invalid = 0
 
 Write-Host "word-docs-agent-skills Installer"
